@@ -1,7 +1,13 @@
 // application.js
-// Bridges application.html with the backend (via the frontend proxy at :8000).
+// Bridges application.html with the FastAPI backend at 127.0.0.1:8002.
 // Dropdown options are fetched live from the backend endpoint
 // /backend/room-seator instead of being hardcoded.
+// NOTE on public access: when the page is served through a public domain
+// (e.g. relaxspace.satyarthshree.com), the backend is reached via a reverse
+// proxy that forwards the backend's four API paths to 127.0.0.1:8002 while
+// everything else goes to the static frontend. Requests then stay same-origin
+// (no CORS, no exposed :8002). If even that fails, we fall back to
+// room-seator.json, a same-origin mirror of the room-seator endpoint's response.
 
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("application-form");
@@ -11,15 +17,35 @@ document.addEventListener("DOMContentLoaded", () => {
   const spinner = document.getElementById("spinner");
   const msg = document.getElementById("form-msg");
 
-  const API_BASE = "/api"; // /api/* is transparently proxied to the FastAPI backend on :8001
+  // Backend URL:
+  // - Local development (127.0.0.1/localhost) -> talk to FastAPI directly on :8002.
+  // - Public domain (reverse proxy) -> same-origin; the proxy on the domain
+  //   forwards the backend's API paths to 127.0.0.1:8002 behind the scenes.
+  const API_BASE = ["127.0.0.1", "localhost"].includes(window.location.hostname)
+    ? `${window.location.protocol}//${window.location.hostname}:8002`
+    : window.location.origin;
 
   /* ---------------- Load room seater options dynamically ---------------- */
   async function loadRoomSeaterOptions() {
     select.disabled = true;
     try {
-      const res = await fetch(`${API_BASE}/backend/room-seator`);
-      if (!res.ok) throw new Error(`Server responded with status ${res.status}`);
-      const data = await res.json();
+      // Mirror of the backend endpoint, served same-origin next to this page.
+      // Used when the live backend cannot be reached (public domain access).
+      const MIRROR_URL = "room-seator.json";
+
+      let data;
+      try {
+        const res = await fetch(`${API_BASE}/backend/room-seator`, {
+          credentials: "include",
+        });
+        if (!res.ok) throw new Error(`Server responded with status ${res.status}`);
+        data = await res.json();
+      } catch (backendErr) {
+        console.warn("Backend endpoint unreachable, using same-origin mirror:", backendErr);
+        const res = await fetch(MIRROR_URL);
+        if (!res.ok) throw new Error(`Mirror responded with status ${res.status}`);
+        data = await res.json();
+      }
 
       select.innerHTML =
         '<option value="" disabled selected>Select a room seater</option>';
@@ -104,15 +130,26 @@ document.addEventListener("DOMContentLoaded", () => {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
+        credentials: "include", // store the session cookies the backend sets
       });
 
-      const body = await res.json();
+      const body = await parseBody(res);
 
-      if (res.ok) {
-        showMsg(`${body.message} Your application has been recorded. Welcome to Relax Space!`, "success");
+      if (res.ok && body.Name) {
+        // The backend has stored the application and responded with a 303
+        // redirect to its dashboard plus session cookies; the redirect was
+        // followed transparently and the final body is the applicant's own
+        // details. Head to the dedicated dashboard page.
+        window.location.assign("applicant-dashboard/applicant-dashboard.html");
+        return;
+      } else if (res.ok) {
+        showMsg("Your application has been recorded. Welcome to Relax Space!", "success");
         form.reset();
         select.selectedIndex = 0;
         loadRoomSeaterOptions();
+      } else if (res.status >= 500) {
+        // Backend crashed (e.g. database error) — no JSON contract here.
+        showMsg("The server ran into an internal error while recording your application. Nothing was confirmed — please press Submit again, or contact the housing office.", "error");
       } else {
         const detail =
           typeof body.detail === "string"
@@ -125,6 +162,17 @@ document.addEventListener("DOMContentLoaded", () => {
       showMsg("Something went wrong. Please check that the backend is running and try again.", "error");
     } finally {
       setLoading(false);
+    }
+
+    /* Parse the response body defensively — a crashed uvicorn backend may
+       answer with plain text or empty payloads. */
+    async function parseBody(res) {
+      const text = await res.text();
+      try {
+        return JSON.parse(text);
+      } catch {
+        return {};
+      }
     }
   });
 

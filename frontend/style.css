@@ -1,42 +1,55 @@
 /* ============================================================
    Relax Space Residential Complex — Homepage
-   Design style: Black & White Neo-Brutalism
+   Design style: Colorful Neo-Brutalism
+   Palette inspired by My-Site: cream bg + gold/orange/green/blue
+   accents, ink borders and hard shadows.
    ============================================================ */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-  --black: #000;
-  --white: #fff;
-  --grey: #f2f2f2;
-  --grey-2: #e4e4e4;
-  --muted: #555;
-  --border: 3px solid var(--black);
-  --shadow: 8px 8px 0 var(--black);
-  --shadow-sm: 4px 4px 0 var(--black);
-  --shadow-hover: 2px 2px 0 var(--black);
+  --bg: #fff8e7;          /* cream */
+  --ink: #111111;
+  --paper: #ffffff;
+  --grey: #f2efe6;
+  --grey-2: #e4e1d4;
+  --muted: #555244;
+  --orange: #ff4911;      /* hot orange-red */
+  --green: #00a878;       /* brutal green */
+  --blue: #1d4e89;        /* deep blue */
+  --gold: #ffe94a;        /* yellow */
+  --pink: #ffb3c7;
+  --cyan: #a6faff;
+  --border: 3px solid var(--ink);
+  --shadow: 8px 8px 0 var(--ink);
+  --shadow-sm: 4px 4px 0 var(--ink);
+  --shadow-hover: 2px 2px 0 var(--ink);
+  --head: "Archivo Black", "Space Grotesk", sans-serif;
+  --mono: "Space Mono", monospace;
 }
 
 html { height: 100%; }
 
 body {
   min-height: 100vh;
-  font-family: "Space Grotesk", "Archivo", "Helvetica Neue", monospace, sans-serif;
-  background: var(--white);
-  color: var(--black);
+  font-family: "Space Grotesk", "Archivo", "Helvetica Neue", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
-::selection { background: var(--black); color: var(--white); }
+::selection { background: var(--orange); color: var(--paper); }
 
 /* ============ Header ============ */
 .site-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 24px 6vw;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 20px 6vw;
   border-bottom: var(--border);
-  background: var(--white);
+  background: var(--gold);
 }
 
 .brand {
@@ -44,7 +57,7 @@ body {
   align-items: center;
   gap: 12px;
   text-decoration: none;
-  color: var(--black);
+  color: var(--ink);
 }
 
 .brand-mark {
@@ -54,19 +67,21 @@ body {
   height: 44px;
   border: var(--border);
   box-shadow: var(--shadow-sm);
-  font-weight: 800;
+  font-family: var(--head);
   font-size: 1.25rem;
-  background: var(--white);
+  background: var(--orange);
+  color: var(--paper);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .brand:hover .brand-mark {
   transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--black);
+  box-shadow: 6px 6px 0 var(--ink);
 }
 
 .brand-text {
-  font-weight: 700;
+  font-family: var(--head);
+  font-weight: 400;
   font-size: 1.05rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -74,24 +89,27 @@ body {
 
 .nav {
   display: flex;
-  gap: 14px;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .nav-item {
   padding: 8px 16px;
-  font-size: 0.85rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--muted);
+  letter-spacing: 0.08em;
+  color: var(--ink);
   border: 2px solid transparent;
   cursor: default;
 }
 
 .nav-item:hover {
-  color: var(--black);
-  border: 2px solid var(--black);
+  color: var(--ink);
+  border: 2px solid var(--ink);
   box-shadow: var(--shadow-sm);
+  background: var(--cyan);
 }
 
 /* ============ Hero ============ */
@@ -107,27 +125,29 @@ body {
   padding: 8px 18px;
   border: var(--border);
   box-shadow: var(--shadow-sm);
-  font-size: 0.8rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  background: var(--black);
-  color: var(--white);
+  background: var(--orange);
+  color: var(--paper);
 }
 
 .hero-title {
   margin: 30px 0 20px;
-  font-size: clamp(2.4rem, 6vw, 4.2rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  font-family: var(--head);
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
 }
 
 .hero-title .outline {
-  color: var(--white);
-  -webkit-text-stroke: 2.5px var(--black);
-  text-stroke: 2.5px var(--black);
+  color: var(--cyan);
+  -webkit-text-stroke: 2.5px var(--ink);
+  text-stroke: 2.5px var(--ink);
 }
 
 .hero-sub {
@@ -139,12 +159,13 @@ body {
   border-top: var(--border);
   border-bottom: var(--border);
   padding: 16px 0;
+  background: rgba(255, 233, 74, 0.35);
 }
 
 /* ============ Cards ============ */
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 34px;
   margin-top: 70px;
   text-align: left;
@@ -158,19 +179,17 @@ body {
   padding: 38px 32px;
   border: var(--border);
   box-shadow: var(--shadow);
-  background: var(--white);
+  background: var(--paper);
   text-decoration: none;
-  color: var(--black);
+  color: var(--ink);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.card-primary {
-  background: var(--white);
-}
+.card-primary { background: var(--paper); }
 
 .card:hover {
   transform: translate(-4px, -4px);
-  box-shadow: 12px 12px 0 var(--black);
+  box-shadow: 12px 12px 0 var(--ink);
 }
 
 .card-icon {
@@ -181,13 +200,20 @@ body {
   place-items: center;
   border: var(--border);
   box-shadow: var(--shadow-sm);
-  background: var(--white);
+  background: var(--gold);
 }
 
+/* Give each card its own accent tile */
+.card:nth-of-type(3n + 1) .card-icon { background: var(--gold); }
+.card:nth-of-type(3n + 2) .card-icon { background: var(--cyan); }
+.card:nth-of-type(3n) .card-icon { background: var(--pink); }
+.card-ghost .card-icon { background: var(--pink); }
+
 .card-title {
-  font-size: 1.45rem;
-  font-weight: 800;
-  letter-spacing: -0.01em;
+  font-family: var(--head);
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
@@ -204,19 +230,20 @@ body {
   gap: 10px;
   padding: 12px 18px;
   align-self: flex-start;
+  font-family: var(--mono);
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   border: var(--border);
   box-shadow: var(--shadow-sm);
-  background: var(--black);
-  color: var(--white);
+  background: var(--green);
+  color: var(--paper);
 }
 
 .card:hover .card-cta {
-  background: var(--white);
-  color: var(--black);
+  background: var(--orange);
+  color: var(--paper);
 }
 
 .card .arrow {
@@ -229,27 +256,66 @@ body {
   margin-top: auto;
   align-self: flex-start;
   padding: 8px 16px;
-  font-size: 0.78rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--black);
+  color: var(--ink);
   border: var(--border);
   box-shadow: var(--shadow-sm);
-  background: var(--grey);
+  background: var(--pink);
 }
 
 .card-ghost { cursor: default; background: var(--grey); }
 .card-ghost:hover { transform: none; box-shadow: var(--shadow); }
+.card-ghost:hover .card-cta { background: var(--ink); }
 
 /* ============ Footer ============ */
 .site-footer {
   text-align: center;
-  padding: 30px 0 40px;
+  padding: 30px 6vw 40px;
   border-top: var(--border);
   color: var(--muted);
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+}
+
+/* ============ Responsive ============ */
+/* Small tablets: tighten the gutter */
+@media (max-width: 820px) {
+  .hero { padding: 50px 5vw 70px; }
+  .cards { gap: 24px; margin-top: 50px; }
+  .card { padding: 30px 26px; }
+}
+
+/* Large phones / small tablets in portrait */
+@media (max-width: 540px) {
+  .site-header { padding: 16px 5vw; }
+  .hero { padding: 40px 5vw 60px; }
+  .hero-title { font-size: clamp(1.9rem, 8.5vw, 2.6rem); }
+  .hero-sub { font-size: 0.95rem; }
+  .cards { grid-template-columns: 1fr; gap: 28px; }
+  .card { padding: 26px 20px; }
+  .card-cta { align-self: stretch; justify-content: center; }
+}
+
+/* Narrow phones: never let the fixed 320px card minimum overflow */
+@media (max-width: 360px) {
+  .cards { grid-template-columns: 1fr; }
+  .card { padding: 22px 16px; }
+  .nav-item { padding: 6px 10px; font-size: 0.7rem; }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark,
+  .card,
+  .card .arrow,
+  .card-cta {
+    transition: none;
+  }
 }

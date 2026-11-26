@@ -8,9 +8,9 @@ residents_pool = MySQLConnectionPool(
     pool_name = "residents_pool",
     pool_size = 5,
     host = "localhost",
-    user = "ENTER YOUR MYSQl USERNAME",
-    password = "ENTER PASSWORD OF MYSQL USER",
-    database = "ENTER DATABASE NAME"
+    user = "YOUR_USER_NAME",
+    password = "YOUR_USER_PASSWORD",
+    database = "YOUR_DATABASE_NAME"
 )
 
 class NewResidents(BaseModel):

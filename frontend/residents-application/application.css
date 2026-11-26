@@ -1,33 +1,42 @@
 /* ============================================================
    Relax Space — Resident Application Form
-   Design style: Black & White Neo-Brutalism
+   Design style: Colorful Neo-Brutalism (cream + gold/orange/green)
    ============================================================ */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-  --black: #000;
-  --white: #fff;
-  --grey: #f2f2f2;
-  --grey-2: #e4e4e4;
-  --muted: #555;
-  --border: 3px solid var(--black);
-  --shadow: 8px 8px 0 var(--black);
-  --shadow-sm: 4px 4px 0 var(--black);
+  --bg: #fff8e7;          /* cream */
+  --ink: #111111;
+  --paper: #ffffff;
+  --grey: #f2efe6;
+  --grey-2: #e4e1d4;
+  --muted: #555244;
+  --orange: #ff4911;
+  --green: #00a878;
+  --blue: #1d4e89;
+  --gold: #ffe94a;
+  --pink: #ffb3c7;
+  --cyan: #a6faff;
+  --border: 3px solid var(--ink);
+  --shadow: 8px 8px 0 var(--ink);
+  --shadow-sm: 4px 4px 0 var(--ink);
+  --head: "Archivo Black", "Space Grotesk", sans-serif;
+  --mono: "Space Mono", monospace;
 }
 
 html { height: 100%; }
 
 body {
   min-height: 100vh;
-  font-family: "Space Grotesk", "Archivo", "Helvetica Neue", monospace, sans-serif;
+  font-family: "Space Grotesk", "Archivo", "Helvetica Neue", sans-serif;
   background:
-    repeating-linear-gradient(45deg, transparent 0 28px, rgba(0,0,0,0.04) 28px 30px),
-    var(--grey);
-  color: var(--black);
+    repeating-linear-gradient(45deg, transparent 0 28px, rgba(17, 17, 17, 0.035) 28px 30px),
+    var(--bg);
+  color: var(--ink);
   -webkit-font-smoothing: antialiased;
 }
 
-::selection { background: var(--black); color: var(--white); }
+::selection { background: var(--orange); color: var(--paper); }
 
 .page {
   max-width: 720px;
@@ -44,19 +53,21 @@ body {
   margin-bottom: 28px;
   border: var(--border);
   box-shadow: var(--shadow-sm);
-  background: var(--white);
-  color: var(--black);
+  background: var(--paper);
+  color: var(--ink);
   text-decoration: none;
+  font-family: var(--mono);
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 
 .back-link:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--black);
+  box-shadow: 6px 6px 0 var(--ink);
+  background: var(--cyan);
 }
 
 /* ============ Card ============ */
@@ -64,7 +75,7 @@ body {
   padding: 40px 36px;
   border: var(--border);
   box-shadow: var(--shadow);
-  background: var(--white);
+  background: var(--paper);
 }
 
 .form-head {
@@ -83,14 +94,15 @@ body {
   font-size: 1.8rem;
   border: var(--border);
   box-shadow: var(--shadow-sm);
-  background: var(--black);
+  background: var(--gold);
 }
 
 .form-head h1 {
-  font-size: clamp(1.5rem, 3.5vw, 2rem);
-  font-weight: 800;
+  font-family: var(--head);
+  font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+  font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 
 .form-head p {
@@ -113,13 +125,14 @@ label,
 legend {
   display: block;
   margin-bottom: 8px;
-  font-size: 0.82rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.07em;
 }
 
-.sub-label { font-size: 0.75rem; }
+.sub-label { font-size: 0.68rem; }
 
 input,
 textarea,
@@ -127,13 +140,13 @@ select {
   width: 100%;
   padding: 13px 14px;
   border: var(--border);
-  background: var(--white);
-  color: var(--black);
+  background: var(--paper);
+  color: var(--ink);
   font-family: inherit;
   font-size: 0.98rem;
   border-radius: 0;
   outline: none;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
 }
 
 input:hover,
@@ -147,20 +160,20 @@ textarea:focus,
 select:focus {
   transform: translate(-2px, -2px);
   box-shadow: var(--shadow-sm);
-  background: #fafafa;
+  background: #fffbe9;
 }
 
 input.invalid,
 textarea.invalid,
 select.invalid {
-  background: var(--grey);
-  border-color: var(--black);
-  box-shadow: inset 4px 0 0 var(--black), var(--shadow-sm);
+  background: var(--pink);
+  border-color: var(--ink);
+  box-shadow: inset 4px 0 0 var(--orange), var(--shadow-sm);
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: #999;
+  color: #9b977f;
 }
 
 textarea { resize: vertical; }
@@ -207,11 +220,11 @@ select:disabled { color: var(--muted); background: var(--grey); cursor: wait; }
   padding: 16px 20px;
   border: var(--border);
   box-shadow: var(--shadow);
-  background: var(--black);
-  color: var(--white);
-  font-family: inherit;
-  font-weight: 800;
-  font-size: 1rem;
+  background: var(--orange);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 0.95rem;
   text-transform: uppercase;
   letter-spacing: 0.07em;
   cursor: pointer;
@@ -220,7 +233,8 @@ select:disabled { color: var(--muted); background: var(--grey); cursor: wait; }
 
 .submit-btn:hover:not(:disabled) {
   transform: translate(-3px, -3px);
-  box-shadow: 11px 11px 0 var(--black);
+  box-shadow: 11px 11px 0 var(--ink);
+  background: var(--green);
 }
 
 .submit-btn:active:not(:disabled) {
@@ -237,7 +251,7 @@ select:disabled { color: var(--muted); background: var(--grey); cursor: wait; }
 .spinner {
   width: 18px;
   height: 18px;
-  border: 3px solid var(--white);
+  border: 3px solid var(--paper);
   border-top-color: transparent;
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
@@ -260,17 +274,33 @@ select:disabled { color: var(--muted); background: var(--grey); cursor: wait; }
 }
 
 .msg.error {
-  background: var(--white);
-  color: var(--black);
+  background: var(--pink);
+  color: var(--ink);
 }
 
 .msg.success {
-  background: var(--black);
-  color: var(--white);
+  background: var(--green);
+  color: var(--paper);
 }
 
 /* ============ Responsive ============ */
+@media (max-width: 600px) {
+  .page { padding: 28px 5vw 60px; }
+  .form-card { padding: 28px 20px; }
+  .form-head { margin-bottom: 26px; padding-bottom: 20px; }
+}
+
 @media (max-width: 540px) {
   .dob-grid { grid-template-columns: 1fr; }
-  .form-card { padding: 28px 20px; }
+  .back-link { margin-bottom: 20px; }
+}
+
+@media (max-width: 360px) {
+  .form-card { padding: 22px 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  input, textarea, select, .back-link, .submit-btn {
+    transition: none;
+  }
 }

@@ -1,59 +1,71 @@
 #!/usr/bin/env bash
-# ============================================================
-# stop_system.sh — stops the frontend (port 8001) and the
-# FastAPI backend (port 8000) started by start_system.sh.
-# ============================================================
-set -uo pipefail
+# Stops both the backend and frontend started by start_system.sh.
 
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-RUN_DIR="$ROOT_DIR/run"
+set -u
 
-stop_pid_file() {
-    local pidfile="$1"
-    local name="$2"
-    if [[ -f "$pidfile" ]]; then
-        local pid
-        pid="$(cat "$pidfile" 2>/dev/null || true)"
-        if [[ -n "$pid" ]] && kill -0 "$pid" 2>/dev/null; then
-            echo "[stop] Stopping $name (pid $pid) ..."
-            kill "$pid" 2>/dev/null || true
-            # Give it a moment, then force kill if still alive
-            for _ in $(seq 1 10); do
-                kill -0 "$pid" 2>/dev/null || break
-                sleep 0.3
-            done
-            if kill -0 "$pid" 2>/dev/null; then
-                echo "[stop] $name did not exit, force killing ..."
-                kill -9 "$pid" 2>/dev/null || true
-            fi
-            echo "[stop] $name stopped."
-        else
-            echo "[stop] $name is not running (stale pid file)."
-        fi
-        rm -f "$pidfile"
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+LOG_DIR="$ROOT/logs"
+PYTHON="YOUR_PYTHON_VENV_PATH"
+
+stopped=0
+for name in frontend backend; do
+    pid_file="$LOG_DIR/$name.pid"
+    if [ ! -f "$pid_file" ]; then
+        continue
+    fi
+    pid="$(cat "$pid_file")"
+
+    if kill "$pid" 2>/dev/null; then
+        # Give it a moment to exit, then escalate if still alive
+        for _ in 1 2 3 4 5; do
+            kill -0 "$pid" 2>/dev/null || break
+            sleep 0.4
+        done
+        kill -0 "$pid" 2>/dev/null && kill -9 "$pid" 2>/dev/null
+        echo "Stopped $name (pid $pid)"
+        stopped=1
     else
-        echo "[stop] No pid file for $name — nothing to do."
+        echo "Saved pid $pid for $name is not running."
     fi
-}
+    rm -f "$pid_file"
+done
 
-stop_pid_file "$RUN_DIR/backend.pid"  "backend (port 8000)"
-stop_pid_file "$RUN_DIR/frontend.pid" "frontend (port 8001)"
+# Fallback: catch any processes the pid files missed
+if pgrep -f "uvicorn main:app" >/dev/null 2>&1; then
+    pkill -f "uvicorn main:app" 2>/dev/null
+    echo "Stopped backend (matched by process name)"
+    stopped=1
+fi
 
-# Fallback: kill anything still bound to the ports
-free_port() {
-    local port="$1"
-    local pids
-    pids="$(lsof -t -i tcp:"$port" 2>/dev/null || true)"
-    if [[ -z "$pids" ]] && command -v fuser >/dev/null 2>&1; then
-        fuser -k "${port}/tcp" 2>/dev/null && echo "[stop] Freed port $port." || true
-        return
-    fi
-    if [[ -n "$pids" ]]; then
-        echo "[stop] Killing leftover process(es) on port $port: $pids"
-        kill $pids 2>/dev/null || true
-    fi
-}
-free_port 8000
-free_port 8001
+if pgrep -f "http\.server 8001" >/dev/null 2>&1; then
+    pkill -f "http\.server 8001" 2>/dev/null
+    echo "Stopped frontend (matched by process name)"
+    stopped=1
+fi
 
-echo "[stop] Done. System stopped."
+# Last resort: kill whatever still holds ports 8001/8002. A stale server from a
+# previous session with an unexpected command line (or pid) would otherwise hold
+# the port forever and make the next start fail with "Address already in use".
+for port in 8001 8002; do
+    pids="$(ss -ltnp 2>/dev/null | awk -v p=":${port}" '$4 ~ p {print $NF}' | grep -o 'pid=[0-9]*' | cut -d= -f2 | sort -u)"
+    for pid in $pids; do
+        kill "$pid" 2>/dev/null && {
+            echo "Stopped process $pid holding port $port"
+            stopped=1
+        }
+    done
+done
+
+if [ "$stopped" -eq 0 ]; then
+    echo "Nothing to stop — system was not running."
+fi
+
+# ---------- Cleanup of orphaned MySQL sessions ----------
+# A backend that crashed or abandoned a DB connection leaves its MySQL
+# sessions (and their table locks) alive forever. Clean them up now that
+# both servers are stopped, so the next start always begins with a fresh,
+# lock-free database. The script is strictly check-then-kill for the app's
+# own idle sessions -- MySQL itself is never touched, and DB being down is
+# treated as a warning rather than a stop failure.
+echo "Cleaning up orphaned MySQL sessions ..."
+"$PYTHON" "$ROOT/kill_sql_threads.py"

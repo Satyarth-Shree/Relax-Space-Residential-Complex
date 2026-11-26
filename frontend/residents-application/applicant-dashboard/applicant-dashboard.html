@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Application · Relax Space</title>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="applicant-dashboard.css" />
+</head>
+<body>
+  <main class="page">
+    <a class="back-link" href="../application.html">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+      </svg>
+      Back to application form
+    </a>
+
+    <div class="dash" id="dash" hidden>
+      <!-- ===== Profile hero ===== -->
+      <header class="hero-card">
+        <div class="hero-strip" aria-hidden="true"></div>
+        <div class="hero-body">
+          <div class="avatar" id="avatar" aria-hidden="true">?</div>
+          <div class="hero-text">
+            <p class="hero-eyebrow">Applicant dashboard<span class="blink" aria-hidden="true">▮</span></p>
+            <h1 class="hero-name" id="hero-name">Loading…</h1>
+            <p class="hero-sub">Residential accommodation application · Relax Space Complex</p>
+          </div>
+          <div class="stamp" id="status-stamp">
+            <span class="stamp-label">Status</span>
+            <span class="stamp-value" id="status-value">…</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- ===== Meta rail ===== -->
+      <section class="meta-card">
+        <div class="meta-item">
+          <span class="meta-icon">✉</span>
+          <div class="meta-copy">
+            <span class="meta-key">Registered Gmail</span>
+            <span class="meta-val" id="meta-gmail">—</span>
+          </div>
+        </div>
+        <div class="meta-item">
+          <span class="meta-icon">🎂</span>
+          <div class="meta-copy">
+            <span class="meta-key">Date of Birth</span>
+            <span class="meta-val" id="meta-dob">—</span>
+          </div>
+        </div>
+        <div class="meta-item">
+          <span class="meta-icon">☎</span>
+          <div class="meta-copy">
+            <span class="meta-key">Contact Number</span>
+            <span class="meta-val" id="meta-contact">—</span>
+          </div>
+        </div>
+        <div class="meta-item">
+          <span class="meta-icon">#</span>
+          <div class="meta-copy">
+            <span class="meta-key">Aadhaar Number</span>
+            <span class="meta-val" id="meta-aadhar">—</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="dash-cols">
+        <!-- ===== Application details ===== -->
+        <section class="panel">
+          <div class="panel-head">
+            <span class="panel-icon">📄</span>
+            <h2>Application Details</h2>
+          </div>
+          <div class="panel-body">
+            <div class="row">
+              <span class="row-key">Full Name</span>
+              <span class="row-val" id="detail-name">—</span>
+            </div>
+            <div class="row row-split">
+              <div class="row-cell">
+                <span class="row-key">Room Seater</span>
+                <span class="row-val" id="detail-room">—</span>
+              </div>
+              <div class="row-cell">
+                <span class="row-key">Application Status</span>
+                <span class="row-val" id="detail-status">—</span>
+              </div>
+            </div>
+            <div class="row row-wide">
+              <span class="row-key">Permanent Address</span>
+              <span class="row-val row-address" id="detail-address">—</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== What happens next ===== -->
+        <section class="panel">
+          <div class="panel-head">
+            <span class="panel-icon">🧭</span>
+            <h2>What Happens Next</h2>
+          </div>
+          <div class="panel-body">
+            <ol class="steps">
+              <li class="step is-done">
+                <span class="step-mark"></span>
+                <div class="step-copy">
+                  <span class="step-title">Application submitted</span>
+                  <span class="step-sub">Your details were recorded with the housing office.</span>
+                </div>
+              </li>
+              <li class="step is-done">
+                <span class="step-mark"></span>
+                <div class="step-copy">
+                  <span class="step-title">Identity verified</span>
+                  <span class="step-sub">Credentials matched — you're viewing your live record.</span>
+                </div>
+              </li>
+              <li class="step" id="step-review">
+                <span class="step-mark"></span>
+                <div class="step-copy">
+                  <span class="step-title">Under review</span>
+                  <span class="step-sub">The office is assessing your room request.</span>
+                </div>
+              </li>
+              <li class="step" id="step-decision">
+                <span class="step-mark"></span>
+                <div class="step-copy">
+                  <span class="step-title">Final decision</span>
+                  <span class="step-sub">Approval and room allotment will reflect on this page.</span>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </section>
+      </div>
+
+      <button type="button" class="back-link signout-btn" id="signout-btn">Sign out</button>
+
+      <!-- ===== Record footer ===== -->
+      <footer class="record-strip">
+        <span class="chip">✔ Identity verified this session</span>
+        <span class="chip chip-outline">Session auto-expires in ~2 min of issue</span>
+        <span class="chip chip-outline">Relax Space Housing Office</span>
+        <span class="chip-serial">RSPX–AS–2026</span>
+      </footer>
+    </div>
+
+    <!-- ===== Error card ===== -->
+    <section class="hero-card error-card" id="error-card" hidden>
+      <div class="hero-strip" aria-hidden="true"></div>
+      <div class="hero-body">
+        <div class="avatar">⚠</div>
+        <div class="hero-text">
+          <p class="hero-eyebrow">Session error</p>
+          <h1 class="hero-name">Unauthorized or expired</h1>
+          <p class="hero-sub" id="error-detail">Your session may have timed out. please sign in again.</p>
+        </div>
+      </div>
+      <a class="back-link relogin-btn" href="../application.html">Sign in again</a>
+    </section>
+  </main>
+
+  <script src="applicant-dashboard.js?v=1"></script>
+</body>
+</html>
